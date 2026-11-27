@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profesionales - Grupo06</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a class="navbar-brand" href="panel.html">Grupo06 | Centro de Servicios</a>
+        <div class="nav-links">
+            <a href="panel.html">Inicio</a>
+            <a href="especialidades.html">Especialidades</a>
+            <a href="clientes.html">Clientes</a>
+            <a href="profesionales.html" class="activo">Profesionales</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="horarios.html">Horarios</a>
+            <a href="eventualidades.html">Eventualidades</a>
+            <a href="disponibilidad.html">Disponibilidad</a>
+            <a href="reservas.html">Reservas</a>
+        </div>
+        <div class="nav-user">
+            <span id="nombre-usuario"></span>
+            <button class="btn-salir" id="btn-cerrar-sesion">Cerrar sesión</button>
+        </div>
+    </nav>
+
+    <div class="contenedor">
+        <h2 class="titulo-modulo">Gestión de Profesionales</h2>
+        <p class="subtitulo">Registra tu equipo, asigna su especialidad, porcentaje de comisión y estado.</p>
+
+        <div id="alerta-mensaje" class="alerta d-none"></div>
+
+        <div class="tarjeta">
+            <h3 id="titulo-formulario">Nuevo Profesional</h3>
+            <form id="form-profesional" novalidate>
+                <input type="hidden" id="profesional-id">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+                    <div class="grupo-form">
+                        <label for="documento" class="form-label">Documento *</label>
+                        <input type="text" id="documento" class="form-control" required placeholder="Ej: 9876543210">
+                        <div class="invalid-feedback">El documento es obligatorio.</div>
+                    </div>
+                    <div class="grupo-form">
+                        <label for="nombres" class="form-label">Nombres *</label>
+                        <input type="text" id="nombres" class="form-control" required placeholder="Ej: Ana Sofía">
+                        <div class="invalid-feedback">Los nombres son obligatorios.</div>
+                    </div>
+                    <div class="grupo-form">
+                        <label for="apellidos" class="form-label">Apellidos *</label>
+                        <input type="text" id="apellidos" class="form-control" required placeholder="Ej: López Pérez">
+                        <div class="invalid-feedback">Los apellidos son obligatorios.</div>
+                    </div>
+                    <div class="grupo-form">
+                        <label for="fecha-nacimiento" class="form-label">Fecha de nacimiento</label>
+                        <input type="date" id="fecha-nacimiento" class="form-control">
+                    </div>
+                    <div class="grupo-form">
+                        <label for="especialidad" class="form-label">Especialidad *</label>
+                        <select id="especialidad" class="form-control" required>
+                            <option value="">Cargando especialidades...</option>
+                        </select>
+                        <div class="invalid-feedback">Selecciona una especialidad.</div>
+                    </div>
+                    <div class="grupo-form">
+                        <label for="porcentaje" class="form-label">Porcentaje (%) *</label>
+                        <input type="number" id="porcentaje" class="form-control" min="0" max="100" required placeholder="Ej: 40">
+                        <div class="invalid-feedback">Ingresa un porcentaje válido (0-100).</div>
+                    </div>
+                </div>
+                <div class="acciones-form">
+                    <button type="submit" class="btn-guardar" id="btn-guardar">Guardar Profesional</button>
+                    <button type="button" class="btn-cancelar d-none" id="btn-cancelar-edicion">Cancelar edición</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="tarjeta">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+                <h3 style="margin-bottom: 0;">Listado de Profesionales</h3>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <label for="filtro-estado" style="font-size: 13px; font-weight: 600;">Filtrar estado:</label>
+                    <select id="filtro-estado" class="form-control" style="width: 170px;">
+                        <option value="todos">Todos</option>
+                        <option value="activos">Activos</option>
+                        <option value="inactivos">Inactivos</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="tabla-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Documento</th>
+                            <th>Nombre Completo</th>
+                            <th>Especialidad</th>
+                            <th>Porcentaje</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-profesionales">
+                        <tr>
+                            <td colspan="6" class="text-center">Cargando profesionales...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/profesionales.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas - Grupo06</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a class="navbar-brand" href="panel.html">Grupo06 | Centro de Servicios</a>
+        <div class="nav-links">
+            <a href="panel.html">Inicio</a>
+            <a href="especialidades.html">Especialidades</a>
+            <a href="clientes.html">Clientes</a>
+            <a href="profesionales.html">Profesionales</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="horarios.html">Horarios</a>
+            <a href="eventualidades.html">Eventualidades</a>
+            <a href="disponibilidad.html">Disponibilidad</a>
+            <a href="reservas.html" class="activo">Reservas</a>
+        </div>
+        <div class="nav-user">
+            <span id="nombre-usuario"></span>
+            <button class="btn-salir" id="btn-cerrar-sesion">Cerrar sesión</button>
+        </div>
+    </nav>
+
+    <div class="contenedor">
+        <h2 class="titulo-modulo">Gestión de Reservas</h2>
+        <p class="subtitulo">Agenda citas para clientes registrados o nuevos, filtra por fechas y gestiona cambios.</p>
+
+        <div id="alerta-mensaje" class="alerta d-none"></div>
+
+        <div class="tarjeta">
+            <h3 id="titulo-formulario">Nueva Reserva</h3>
+            <form id="form-reserva" novalidate>
+                <input type="hidden" id="reserva-id">
+
+                <div class="grupo-form" id="bloque-tipo-cliente">
+                    <label style="font-size: 14px; font-weight: 600; cursor: pointer;">
+                        <input type="checkbox" id="es-cliente-nuevo"> Registrar cliente nuevo en esta reserva
+                    </label>
+                </div>
+
+                <div id="seccion-cliente-existente" class="grupo-form">
+                    <label for="cliente-select" class="form-label">Cliente *</label>
+                    <select id="cliente-select" class="form-control">
+                        <option value="">Cargando clientes...</option>
+                    </select>
+                </div>
+
+                <div id="seccion-cliente-nuevo" class="d-none" style="background: #f8fafc; padding: 14px; border-radius: 6px; border: 1px dashed #94a3b8; margin-bottom: 14px;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+                        <div class="grupo-form" style="margin-bottom: 0;">
+                            <label for="nuevo-documento" class="form-label">Documento del cliente *</label>
+                            <input type="text" id="nuevo-documento" class="form-control" placeholder="Ej: 1102845920">
+                        </div>
+                        <div class="grupo-form" style="margin-bottom: 0;">
+                            <label for="nuevo-nombres" class="form-label">Nombres *</label>
+                            <input type="text" id="nuevo-nombres" class="form-control" placeholder="Ej: Carlos">
+                        </div>
+                        <div class="grupo-form" style="margin-bottom: 0;">
+                            <label for="nuevo-apellidos" class="form-label">Apellidos *</label>
+                            <input type="text" id="nuevo-apellidos" class="form-control" placeholder="Ej: Mendoza">
+                        </div>
+                        <div class="grupo-form" style="margin-bottom: 0;">
+                            <label for="nuevo-celular" class="form-label">Celular</label>
+                            <input type="text" id="nuevo-celular" class="form-control" placeholder="Ej: 3009876543">
+                        </div>
+                        <div class="grupo-form" style="margin-bottom: 0;">
+                            <label for="nuevo-correo" class="form-label">Correo</label>
+                            <input type="email" id="nuevo-correo" class="form-control" placeholder="Ej: carlos@correo.com">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+                    <div class="grupo-form">
+                        <label for="servicio-select" class="form-label">Servicio *</label>
+                        <select id="servicio-select" class="form-control" required>
+                            <option value="">Cargando servicios...</option>
+                        </select>
+                        <div class="invalid-feedback">Selecciona un servicio.</div>
+                    </div>
+                    <div class="grupo-form">
+                        <label for="profesional-select" class="form-label">Profesional *</label>
+                        <select id="profesional-select" class="form-control" required>
+                            <option value="">Cargando profesionales...</option>
+                        </select>
+                        <div class="invalid-feedback">Selecciona un profesional.</div>
+                    </div>
+                    <div class="grupo-form">
+                        <label for="fecha-reserva" class="form-label">Fecha *</label>
+                        <input type="date" id="fecha-reserva" class="form-control" required>
+                        <div class="invalid-feedback">Selecciona la fecha.</div>
+                    </div>
+                    <div class="grupo-form">
+                        <label for="hora-reserva" class="form-label">Hora *</label>
+                        <input type="time" id="hora-reserva" class="form-control" required>
+                        <div class="invalid-feedback">Selecciona la hora.</div>
+                    </div>
+                </div>
+
+                <div class="acciones-form">
+                    <button type="submit" class="btn-guardar" id="btn-guardar">Confirmar Reserva</button>
+                    <button type="button" class="btn-cancelar d-none" id="btn-cancelar-edicion">Cancelar edición</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="tarjeta">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+                <h3 style="margin-bottom: 0;">Listado de Reservas</h3>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <label style="font-size: 13px; font-weight: 600;">Desde:</label>
+                    <input type="date" id="filtro-inicio" class="form-control" style="width: 150px;">
+                    <label style="font-size: 13px; font-weight: 600;">Hasta:</label>
+                    <input type="date" id="filtro-fin" class="form-control" style="width: 150px;">
+                    <button type="button" class="btn-guardar" id="btn-filtrar">Filtrar</button>
+                    <button type="button" class="btn-cancelar" id="btn-todas">Ver todas</button>
+                </div>
+            </div>
+
+            <div class="tabla-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha y Hora</th>
+                            <th>Cliente</th>
+                            <th>Servicio</th>
+                            <th>Profesional</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-reservas">
+                        <tr>
+                            <td colspan="6" class="text-center">Cargando reservas...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/reservas.js"></script>
+</body>
+</html>

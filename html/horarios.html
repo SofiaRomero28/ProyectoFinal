@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horarios Laborales - Grupo06</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a class="navbar-brand" href="panel.html">Grupo06 | Centro de Servicios</a>
+        <div class="nav-links">
+            <a href="panel.html">Inicio</a>
+            <a href="especialidades.html">Especialidades</a>
+            <a href="clientes.html">Clientes</a>
+            <a href="profesionales.html">Profesionales</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="horarios.html" class="activo">Horarios</a>
+            <a href="eventualidades.html">Eventualidades</a>
+            <a href="disponibilidad.html">Disponibilidad</a>
+            <a href="reservas.html">Reservas</a>
+        </div>
+        <div class="nav-user">
+            <span id="nombre-usuario"></span>
+            <button class="btn-salir" id="btn-cerrar-sesion">Cerrar sesión</button>
+        </div>
+    </nav>
+
+    <div class="contenedor">
+        <h2 class="titulo-modulo">Gestión de Horarios Laborales</h2>
+        <p class="subtitulo">Configura jornadas individuales o masivas por días y bloques de almuerzo.</p>
+
+        <div id="alerta-mensaje" class="alerta d-none"></div>
+
+        <div class="tarjeta">
+            <h3 id="titulo-formulario">Asignar Horario Laboral</h3>
+            <form id="form-horario" novalidate>
+                <input type="hidden" id="horario-id">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+                    <div class="grupo-form">
+                        <label for="profesional-select" class="form-label">Profesional *</label>
+                        <select id="profesional-select" class="form-control" required>
+                            <option value="">Cargando profesionales...</option>
+                        </select>
+                        <div class="invalid-feedback">Selecciona un profesional.</div>
+                    </div>
+                    <div class="grupo-form">
+                        <label for="hora-inicio" class="form-label">Hora Inicio Jornada *</label>
+                        <input type="time" id="hora-inicio" class="form-control" value="08:00" required>
+                    </div>
+                    <div class="grupo-form">
+                        <label for="hora-fin" class="form-label">Hora Fin Jornada *</label>
+                        <input type="time" id="hora-fin" class="form-control" value="18:00" required>
+                    </div>
+                </div>
+
+                <div class="grupo-form">
+                    <label class="form-label">Días de la semana (Individual o Masivo) *</label>
+                    <div style="display: flex; gap: 14px; flex-wrap: wrap; padding: 8px 0;">
+                        <label><input type="checkbox" class="check-dia" value="1" checked> Lunes</label>
+                        <label><input type="checkbox" class="check-dia" value="2" checked> Martes</label>
+                        <label><input type="checkbox" class="check-dia" value="3" checked> Miércoles</label>
+                        <label><input type="checkbox" class="check-dia" value="4" checked> Jueves</label>
+                        <label><input type="checkbox" class="check-dia" value="5" checked> Viernes</label>
+                        <label><input type="checkbox" class="check-dia" value="6"> Sábado</label>
+                        <label><input type="checkbox" class="check-dia" value="0"> Domingo</label>
+                    </div>
+                </div>
+
+                <div class="grupo-form">
+                    <label style="font-weight: 600; cursor: pointer;">
+                        <input type="checkbox" id="tiene-almuerzo" checked> Tiene bloque de almuerzo
+                    </label>
+                </div>
+
+                <div id="bloque-almuerzo" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px;">
+                    <div class="grupo-form" style="margin-bottom: 0;">
+                        <label for="almuerzo-inicio" class="form-label">Inicio Almuerzo *</label>
+                        <input type="time" id="almuerzo-inicio" class="form-control" value="12:00">
+                    </div>
+                    <div class="grupo-form" style="margin-bottom: 0;">
+                        <label for="almuerzo-fin" class="form-label">Fin Almuerzo *</label>
+                        <input type="time" id="almuerzo-fin" class="form-control" value="13:30">
+                    </div>
+                </div>
+
+                <div class="acciones-form">
+                    <button type="submit" class="btn-guardar" id="btn-guardar">Guardar Horario</button>
+                    <button type="button" class="btn-cancelar d-none" id="btn-cancelar-edicion">Cancelar edición</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="tarjeta">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+                <h3 style="margin-bottom: 0;">Horarios Configurados</h3>
+                <select id="filtro-profesional" class="form-control" style="width: 240px;">
+                    <option value="">Todos los profesionales</option>
+                </select>
+            </div>
+            <div class="tabla-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Profesional</th>
+                            <th>Día</th>
+                            <th>Jornada</th>
+                            <th>Almuerzo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-horarios">
+                        <tr><td colspan="5" class="text-center">Cargando horarios...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/horarios.js"></script>
+</body>
+</html>

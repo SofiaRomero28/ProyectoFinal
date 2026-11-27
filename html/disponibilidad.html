@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disponibilidad - Grupo06</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a class="navbar-brand" href="panel.html">Grupo06 | Centro de Servicios</a>
+        <div class="nav-links">
+            <a href="panel.html">Inicio</a>
+            <a href="especialidades.html">Especialidades</a>
+            <a href="clientes.html">Clientes</a>
+            <a href="profesionales.html">Profesionales</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="horarios.html">Horarios</a>
+            <a href="eventualidades.html">Eventualidades</a>
+            <a href="disponibilidad.html" class="activo">Disponibilidad</a>
+            <a href="reservas.html">Reservas</a>
+        </div>
+        <div class="nav-user">
+            <span id="nombre-usuario"></span>
+            <button class="btn-salir" id="btn-cerrar-sesion">Cerrar sesión</button>
+        </div>
+    </nav>
+
+    <div class="contenedor">
+        <h2 class="titulo-modulo">Consulta de Disponibilidad</h2>
+        <p class="subtitulo">Busca horarios libres por fecha, servicio y profesional, y selecciona un bloque para agendar.</p>
+
+        <div id="alerta-mensaje" class="alerta d-none"></div>
+
+        <div class="tarjeta">
+            <h3>Filtros de Búsqueda</h3>
+            <form id="form-disponibilidad" novalidate>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; align-items: end;">
+                    <div class="grupo-form" style="margin-bottom: 0;">
+                        <label for="fecha" class="form-label">Fecha *</label>
+                        <input type="date" id="fecha" class="form-control" required>
+                        <div class="invalid-feedback">Selecciona una fecha.</div>
+                    </div>
+                    <div class="grupo-form" style="margin-bottom: 0;">
+                        <label for="servicio" class="form-label">Servicio (Opcional si buscas solo por fecha)</label>
+                        <select id="servicio" class="form-control">
+                            <option value="">Todos los servicios...</option>
+                        </select>
+                    </div>
+                    <div class="grupo-form" style="margin-bottom: 0;">
+                        <label for="profesional" class="form-label">Profesional (Opcional)</label>
+                        <select id="profesional" class="form-control">
+                            <option value="">Todos los profesionales...</option>
+                        </select>
+                    </div>
+                    <div>
+                        <button type="submit" class="btn-guardar" style="width: 100%;">Consultar Horarios</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Horarios Disponibles</h3>
+            <div id="contenedor-resultados" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 12px;">
+                <p class="subtitulo">Selecciona una fecha y presiona Consultar Horarios.</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/disponibilidad.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Principal - Grupo06</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a class="navbar-brand" href="panel.html">Grupo06 | Centro de Servicios</a>
+        <div class="nav-links">
+            <a href="panel.html" class="activo">Inicio</a>
+            <a href="especialidades.html">Especialidades</a>
+            <a href="clientes.html">Clientes</a>
+            <a href="profesionales.html">Profesionales</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="horarios.html">Horarios</a>
+            <a href="eventualidades.html">Eventualidades</a>
+            <a href="disponibilidad.html">Disponibilidad</a>
+            <a href="reservas.html">Reservas</a>
+        </div>
+        <div class="nav-user">
+            <span id="nombre-usuario"></span>
+            <button class="btn-salir" id="btn-cerrar-sesion">Cerrar sesión</button>
+        </div>
+    </nav>
+
+    <div class="contenedor">
+        <h2 class="titulo-modulo">Bienvenido al Panel de Gestión</h2>
+        <p class="subtitulo">Selecciona un módulo en el menú superior o en las tarjetas para administrar el centro.</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+            <div class="tarjeta">
+                <h3>Especialidades</h3>
+                <p class="subtitulo">Administra las categorías de servicios y profesionales.</p>
+                <a href="especialidades.html" class="btn-guardar" style="text-decoration: none; display: inline-block;">Ir a Especialidades</a>
+            </div>
+            <div class="tarjeta">
+                <h3>Clientes</h3>
+                <p class="subtitulo">Registra, busca y actualiza la información de tus clientes.</p>
+                <a href="clientes.html" class="btn-guardar" style="text-decoration: none; display: inline-block;">Ir a Clientes</a>
+            </div>
+            <div class="tarjeta">
+                <h3>Profesionales</h3>
+                <p class="subtitulo">Gestiona tu equipo, especialidades asignadas y porcentajes.</p>
+                <a href="profesionales.html" class="btn-guardar" style="text-decoration: none; display: inline-block;">Ir a Profesionales</a>
+            </div>
+            <div class="tarjeta">
+                <h3>Servicios</h3>
+                <p class="subtitulo">Configura precios, duración en minutos y catálogo activo.</p>
+                <a href="servicios.html" class="btn-guardar" style="text-decoration: none; display: inline-block;">Ir a Servicios</a>
+            </div>
+            <div class="tarjeta">
+                <h3>Disponibilidad</h3>
+                <p class="subtitulo">Consulta espacios libres por fecha, servicio y profesional.</p>
+                <a href="disponibilidad.html" class="btn-guardar" style="text-decoration: none; display: inline-block;">Consultar Agenda</a>
+            </div>
+            <div class="tarjeta">
+                <h3>Reservas</h3>
+                <p class="subtitulo">Agenda citas, filtra por fechas, modifica o cancela.</p>
+                <a href="reservas.html" class="btn-guardar" style="text-decoration: none; display: inline-block;">Ir a Reservas</a>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/panel.js"></script>
+</body>
+</html>

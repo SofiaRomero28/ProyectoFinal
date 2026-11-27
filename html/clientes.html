@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - Grupo06</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a class="navbar-brand" href="panel.html">Grupo06 | Centro de Servicios</a>
+        <div class="nav-links">
+            <a href="panel.html">Inicio</a>
+            <a href="especialidades.html">Especialidades</a>
+            <a href="clientes.html" class="activo">Clientes</a>
+            <a href="profesionales.html">Profesionales</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="horarios.html">Horarios</a>
+            <a href="eventualidades.html">Eventualidades</a>
+            <a href="disponibilidad.html">Disponibilidad</a>
+            <a href="reservas.html">Reservas</a>
+        </div>
+        <div class="nav-user">
+            <span id="nombre-usuario"></span>
+            <button class="btn-salir" id="btn-cerrar-sesion">Cerrar sesión</button>
+        </div>
+    </nav>
+
+    <div class="contenedor">
+        <h2 class="titulo-modulo">Gestión de Clientes</h2>
+        <p class="subtitulo">Registra, consulta por documento y actualiza los datos de tus clientes.</p>
+
+        <div id="alerta-mensaje" class="alerta d-none"></div>
+
+        <div class="tarjeta">
+            <h3 id="titulo-formulario">Nuevo Cliente</h3>
+            <form id="form-cliente" novalidate>
+                <input type="hidden" id="cliente-id">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+                    <div class="grupo-form">
+                        <label for="documento" class="form-label">Documento *</label>
+                        <input type="text" id="documento" class="form-control" required placeholder="Ej: 1102845920">
+                        <div class="invalid-feedback">El documento es obligatorio.</div>
+                    </div>
+                    <div class="grupo-form">
+                        <label for="nombres" class="form-label">Nombres *</label>
+                        <input type="text" id="nombres" class="form-control" required placeholder="Ej: María Fernanda">
+                        <div class="invalid-feedback">Los nombres son obligatorios.</div>
+                    </div>
+                    <div class="grupo-form">
+                        <label for="apellidos" class="form-label">Apellidos *</label>
+                        <input type="text" id="apellidos" class="form-control" required placeholder="Ej: García López">
+                        <div class="invalid-feedback">Los apellidos son obligatorios.</div>
+                    </div>
+                    <div class="grupo-form">
+                        <label for="fecha-nacimiento" class="form-label">Fecha de nacimiento</label>
+                        <input type="date" id="fecha-nacimiento" class="form-control">
+                    </div>
+                    <div class="grupo-form">
+                        <label for="celular" class="form-label">Celular</label>
+                        <input type="text" id="celular" class="form-control" placeholder="Ej: 3001234567">
+                    </div>
+                    <div class="grupo-form">
+                        <label for="correo" class="form-label">Correo electrónico</label>
+                        <input type="email" id="correo" class="form-control" placeholder="Ej: maria@correo.com">
+                    </div>
+                </div>
+                <div class="acciones-form">
+                    <button type="submit" class="btn-guardar" id="btn-guardar">Guardar Cliente</button>
+                    <button type="button" class="btn-cancelar d-none" id="btn-cancelar-edicion">Cancelar edición</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="tarjeta">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+                <h3 style="margin-bottom: 0;">Listado de Clientes</h3>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="buscar-documento" class="form-control" placeholder="Buscar por documento..." style="width: 220px;">
+                    <button type="button" class="btn-guardar" id="btn-buscar">Buscar</button>
+                    <button type="button" class="btn-cancelar" id="btn-ver-todos">Ver todos</button>
+                </div>
+            </div>
+
+            <div class="tabla-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Documento</th>
+                            <th>Nombres</th>
+                            <th>Apellidos</th>
+                            <th>Celular</th>
+                            <th>Correo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-clientes">
+                        <tr>
+                            <td colspan="6" class="text-center">Cargando clientes...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/clientes.js"></script>
+</body>
+</html>
